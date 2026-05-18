@@ -1,0 +1,228 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Moon Airline</title>
+
+    <link rel="stylesheet"
+          href="{% static 'style.css' %}">
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="container">
+
+        <div class="logo-box">
+
+            <img src="{% static 'logo.png.png' %}"
+                 alt="logo">
+
+            <span class="brand-text">
+                Moon Airline ✈️
+            </span>
+
+        </div>
+
+        <div class="nav-links">
+
+            <a href="{% url 'home' %}">
+                Home
+            </a>
+
+            <a href="#">
+                Contact Us
+            </a>
+
+            <a href="#">
+                About us
+            </a>
+
+            <a href="#">
+                Help
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<div class="container hero">
+
+    <img src="{% static 'moon.jpg.jpg' %}"
+         alt="moon">
+
+</div>
+
+<div class="container">
+
+    {% if success_message %}
+
+    <div class="success-box">
+        {{ success_message }}
+    </div>
+
+    {% endif %}
+
+    <form id="bookingForm" method="POST">
+
+        {% csrf_token %}
+
+        <div class="row">
+
+            <div class="col-left">
+
+                <div class="card">
+
+                    <h4>Select Destination</h4>
+
+                    <select id="country"
+                            name="country">
+
+                        <option selected disabled>
+                            Choose Country
+                        </option>
+
+                        <option>Pakistan</option>
+
+                        <option>India</option>
+
+                        <option>Saudi Arabia</option>
+
+                        <option>Turkey</option>
+
+                        <option>Iran</option>
+
+                    </select>
+
+                    <br><br>
+
+                    <input type="date"
+                           id="travelDate"
+                           name="travelDate">
+
+                    <p id="priceText"></p>
+
+                </div>
+
+                <div class="card"
+                     id="passengerInfo">
+
+                    <h4>Passenger Information</h4>
+
+                    <input type="text"
+                           id="fullName"
+                           name="fullName"
+                           placeholder="Full Name">
+
+                    <input type="text"
+                           id="passportNumber"
+                           name="passportNumber"
+                           placeholder="Passport Number">
+
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           placeholder="Email Address">
+
+                    <input type="date"
+                           id="dob"
+                           name="dob">
+
+                    <select id="gender"
+                            name="gender">
+
+                        <option>Male</option>
+
+                        <option>Female</option>
+
+                    </select>
+
+                    <input type="text"
+                           id="issuingCountry"
+                           name="issuingCountry"
+                           placeholder="Issuing Country">
+
+                    <input type="date"
+                           id="expiryDate"
+                           name="expiryDate">
+
+                </div>
+
+            </div>
+
+            <div class="col-right">
+
+                <div class="card"
+                     id="paymentInfo">
+
+                    <h4>Payment</h4>
+
+                    <input type="text"
+                           id="cardName"
+                           name="cardName"
+                           placeholder="Name on Card">
+
+                    <input type="text"
+                           id="cardNumber"
+                           name="cardNumber"
+                           placeholder="1234 5678 9012 3456"
+                           maxlength="19">
+
+                    <small id="cardCounter">
+                        0 / 16 digits
+                    </small>
+
+                    <div class="card-row">
+
+                        <input type="text"
+                               id="expiryMonth"
+                               name="expiryMonth"
+                               placeholder="MM">
+
+                        <input type="text"
+                               id="expiryYear"
+                               name="expiryYear"
+                               placeholder="YY">
+
+                        <input type="text"
+                               id="cvv"
+                               name="cvv"
+                               placeholder="CVV">
+
+                    </div>
+
+                </div>
+
+                <div class="confirm-box">
+
+                    <button type="submit"
+                            class="confirm-btn">
+
+                        Confirm Payment
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>
